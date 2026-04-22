@@ -151,70 +151,7 @@ def main() -> None:  # noqa: C901
         files.append(Path(f.name))
 
     def process(file: Path) -> None:
-        try:
-            cfg = parse_config_file(file, **kwargs)
-        except Exception:
-            with print_lock:
-                print(
-                    fail(f"Error occurred while processing {file.name}:"),
-                    file=sys.stderr,
-                )
-                traceback.print_exc()
-        else:
-            theme = cfg.theme
-            config = cfg.config
-            cursors = cfg.cursors
-
-            # Display Theme Info
-            print_info("Parsing Metadata:")
-            print_text(f"Cursor Package: {bold(cyan(theme.name))}")
-            print_text(f"Comment: {theme.comment}")
-            print_text(f"Platform Compliblity: {config.platforms}")
-            print_done("Metadata Parsing")
-
-            # Generating XCursor
-            if "x11" in config.platforms:
-                print_info("Generating XCursors:")
-
-                x11_out_dir = config.out_dir / theme.name / "cursors"
-                x11_out_dir.mkdir(parents=True, exist_ok=True)
-
-                for c in cursors:
-                    if c.x11_cursor and c.x11_cursor_name:
-                        print_text(f"Bitmaping '{blue(c.x11_cursor_name)}'")
-                        x_cursor = x11_out_dir / c.x11_cursor_name
-                        x_cursor.write_bytes(c.x11_cursor)
-
-                        # Creating symlinks
-                        with cwd(x11_out_dir):
-                            for link in c.x11_symlinks:
-                                print_subtext(
-                                    f"Linking '{magenta(link)}' with '{c.x11_cursor_name}'"
-                                )
-                                os.symlink(x_cursor.name, link)
-
-                print_done("XCursors Generation")
-
-                pack_x11(x11_out_dir.parent, theme.name, theme.comment)
-                print_done("Packaging XCursors")
-
-            # Generating Windows cursors
-            if "windows" in config.platforms:
-                print_info("Generating Windows Cursors:")
-
-                win_out_dir = config.out_dir / f"{theme.name}-Windows"
-                win_out_dir.mkdir(parents=True, exist_ok=True)
-
-                for c in cursors:
-                    if c.win_cursor and c.win_cursor_name:
-                        print_text(f"Bitmaping '{magenta(c.win_cursor_name)}'")
-                        win_cursor = win_out_dir / c.win_cursor_name
-                        win_cursor.write_bytes(c.win_cursor)
-
-                print_done("Windows Cursors Generation")
-
-                pack_win(win_out_dir, theme.name, theme.comment, theme.website)
-                print_done("Packaging Windows Cursors")
+        pass
 
     with ThreadPool(cpu_count()) as pool:
         pool.map(process, files)

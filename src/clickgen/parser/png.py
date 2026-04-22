@@ -50,56 +50,10 @@ class SinglePNGParser(BaseParser):
         self.frames = self._parse()
 
     def _cal_hotspot(self, res_img: Image.Image) -> Tuple[int, int]:
-        def _dim(i: int) -> int:
-            return int((self.hotspot[i] * (res_img.size[i] / self._image.size[i])))
-
-        return _dim(0), _dim(1)
+        pass
 
     def _parse(self) -> List[CursorFrame]:
-        images: List[CursorImage] = []
-        for s in sorted(self.sizes):
-            size: int = 0
-            canvas_size: int = 0
-
-            if isinstance(s, str):
-                try:
-                    if ":" in s:
-                        size_str, canvas_size_str = s.split(":")
-                        size = int(size_str)
-                        canvas_size = int(canvas_size_str)
-                    else:
-                        size = int(s)
-                        canvas_size = size
-                except ValueError:
-                    raise ValueError(
-                        f"'sizes' input '{s}' must be an integer or integers separated by ':'."
-                    )
-            elif isinstance(s, int):
-                size = s
-                canvas_size = s
-            else:
-                raise TypeError(
-                    "Input must be 'cursor_size:canvas_size' or an integer."
-                )
-
-            res_img = self._image.resize((size, size), 1)
-            res_hotspot = self._cal_hotspot(res_img)
-
-            if size != canvas_size:
-                canvas = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
-                canvas.paste(res_img, (0, 0))
-                res_img = canvas
-
-            images.append(
-                CursorImage(
-                    image=res_img,
-                    hotspot=res_hotspot,
-                    nominal=canvas_size,
-                    re_canvas=size != canvas_size,
-                )
-            )
-
-        return [CursorFrame(images, delay=self.delay)]
+        pass
 
 
 class MultiPNGParser(BaseParser):

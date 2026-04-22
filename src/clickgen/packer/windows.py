@@ -120,11 +120,7 @@ def pack_win(
 
     # Define a custom sorting key function
     def custom_sort_key(file_path):
-        stem = file_path.stem.lower()
-        for item in all_wreg:
-            if f"%{stem}%" in item:
-                return all_wreg.index(item)
-        return len(all_wreg)
+        pass
 
     # Sort files using the custom sorting key
     files = sorted(set(files), key=custom_sort_key)
